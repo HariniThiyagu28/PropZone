@@ -1,0 +1,340 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>About - PropZone</title>
+    
+    <!-- RemixIcon Icons -->
+    <link href="https://cdn.jsdelivr.net/npm/remixicon@3.4.0/fonts/remixicon.css" rel="stylesheet" />
+    
+    <!-- Google Fonts: Inter -->
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet" />
+    
+    <!-- Your global CSS (if any) -->
+    <link rel="stylesheet" href="styles.css" />
+    
+    <!-- About page & navigation specific CSS -->
+    <style>
+      /* ===== Navigation (Navbar) ===== */
+      .navbar {
+        position: fixed;
+        top: 0;
+        left: 0;
+        right: 0;
+        z-index: 1000;
+        background: rgba(255, 255, 255, 0.95);
+        backdrop-filter: blur(20px);
+        border-bottom: 1px solid rgba(255, 255, 255, 0.2);
+        transition: all 0.3s ease;
+      }
+      .nav-container {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        padding: 1rem 2rem;
+        max-width: 1200px;
+        margin: 0 auto;
+      }
+      .nav-logo a {
+        font-size: 1.5rem;
+        font-weight: 800;
+        text-decoration: none;
+        background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+        -webkit-background-clip: text;
+        -webkit-text-fill-color: transparent;
+        background-clip: text;
+      }
+      .nav-links {
+        display: flex;
+        list-style: none;
+        gap: 2rem;
+      }
+      .nav-links li a {
+        text-decoration: none;
+        color: #2d3748;
+        font-weight: 500;
+        font-size: 1rem;
+        position: relative;
+        padding: 0.5rem 0;
+        transition: color 0.3s ease;
+      }
+      .nav-links li a:hover,
+      .nav-links li a.active {
+        color: #667eea;
+      }
+      .nav-links li a::after {
+        content: '';
+        position: absolute;
+        bottom: 0;
+        left: 0;
+        width: 0;
+        height: 2px;
+        background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+        transition: width 0.3s ease;
+      }
+      .nav-links li a:hover::after,
+      .nav-links li a.active::after {
+        width: 100%;
+      }
+      .mobile-menu-toggle {
+        display: none;
+        font-size: 1.5rem;
+        cursor: pointer;
+        color: #2d3748;
+      }
+      /* Mobile Menu */
+      .mobile-menu {
+        position: fixed;
+        top: 70px;
+        left: 0;
+        right: 0;
+        background: rgba(255, 255, 255, 0.95);
+        backdrop-filter: blur(20px);
+        transform: translateY(-100%);
+        transition: transform 0.3s ease;
+        z-index: 999;
+        padding: 2rem;
+        display: flex;
+        flex-direction: column;
+        gap: 1rem;
+      }
+      .mobile-menu.active {
+        transform: translateY(0);
+      }
+      .mobile-nav-link {
+        text-decoration: none;
+        color: #2d3748;
+        font-weight: 500;
+        padding: 1rem 0;
+        border-bottom: 1px solid rgba(0, 0, 0, 0.1);
+      }
+      .mobile-nav-link:hover {
+        color: #667eea;
+      }
+      /* Show mobile toggle & hide nav links on smaller screens */
+      @media (max-width: 768px) {
+        .nav-links {
+          display: none;
+        }
+        .mobile-menu-toggle {
+          display: block;
+        }
+      }
+
+      /* ===== About Page Section Container ===== */
+      .section__container {
+  max-width: 1200px;
+  margin: 6rem auto 3rem;
+  padding: 0 20px;
+  background: transparent; /* No white background */
+  border-radius: 0;         /* No rounded corners */
+  box-shadow: none;         /* Remove shadow */
+}
+
+      /* Section Header */
+      .section__header {
+        font-size: 2.8rem;
+        font-weight: 700;
+        color: #2d3748;
+        text-align: center;
+        margin-bottom: 3rem;
+      }
+      /* Featured Grid: two columns on desktop, one column on mobile */
+      .featured__grid {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 3rem;
+        align-items: center;
+      }
+      @media (max-width: 768px) {
+        .featured__grid {
+          grid-template-columns: 1fr;
+          gap: 2rem;
+        }
+      }
+      /* Image styling */
+      .featured__image img {
+        width: 100%;
+        height: 400px;
+        object-fit: cover;
+        border-radius: 20px;
+        box-shadow: 0 25px 50px rgba(0, 0, 0, 0.1);
+        transition: transform 0.3s ease;
+      }
+      .featured__image img:hover {
+        transform: scale(1.05);
+      }
+      /* Content side styling */
+      .featured__content h4 {
+        font-size: 2rem;
+        color: #2d3748;
+        margin-bottom: 1.5rem;
+        font-weight: 700;
+      }
+      .featured__content p {
+        font-size: 1.1rem;
+        color: #718096;
+        line-height: 1.7;
+        margin-bottom: 2rem;
+      }
+      /* Button styling */
+      .btn {
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        padding: 12px 30px;
+        font-weight: 600;
+        font-size: 1rem;
+        border-radius: 8px;
+        cursor: pointer;
+        background: linear-gradient(135deg, #7ed7dd 0%, #764ba2 100%);
+        color: #fff;
+        border: none;
+        box-shadow: 0 4px 15px rgba(102, 126, 234, 0.4);
+        transition: all 0.3s ease;
+        user-select: none;
+      }
+      .btn:hover {
+        transform: translateY(-2px);
+        box-shadow: 0 8px 25px rgba(102, 126, 234, 0.6);
+      }
+
+      /* ===== Footer Styling ===== */
+      .footer__container {
+        max-width: 1200px;
+        margin: 6rem auto 2rem;
+        padding: 0 20px;
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+        gap: 2rem;
+        color: #a0aec0;
+        font-size: 0.95rem;
+      }
+      .footer__col h3,
+      .footer__col h4 {
+        font-weight: 700;
+        color: #2d3748;
+        margin-bottom: 1rem;
+      }
+      .footer__col a,
+      .footer__col p {
+        display: block;
+        color: #718096;
+        text-decoration: none;
+        margin-bottom: 0.6rem;
+        transition: color 0.3s ease;
+      }
+      .footer__col a:hover {
+        color: #667eea;
+      }
+      .footer__bar {
+        text-align: center;
+        font-size: 0.9rem;
+        color: #718096;
+        padding: 1.5rem 20px 3rem;
+        border-top: 1px solid #e2e8f0;
+      }
+    </style>
+</head>
+<body>
+    <!-- Navigation -->
+    <nav class="navbar">
+        <div class="nav-container">
+            <div class="nav-logo">
+                <a href="index.html">PropZone</a>
+            </div>
+            <ul class="nav-links">
+                <li><a href="index.html" class="nav-link">Home</a></li>
+                <li><a href="about.html" class="nav-link active">About</a></li>
+                <li><a href="services.html" class="nav-link">Services</a></li>
+                <li><a href="portfolio.html" class="nav-link">Portfolio</a></li>
+                <li><a href="blog.html" class="nav-link">Blog</a></li>
+                <li><a href="contact.html" class="nav-link">Contact</a></li>
+            </ul>
+            <div class="mobile-menu-toggle" aria-label="Toggle Menu" role="button" tabindex="0">
+                <i class="ri-menu-line"></i>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Mobile Menu -->
+    <div class="mobile-menu" aria-hidden="true">
+        <a href="index.html" class="mobile-nav-link">Home</a>
+        <a href="about.html" class="mobile-nav-link">About</a>
+        <a href="services.html" class="mobile-nav-link">Services</a>
+        <a href="portfolio.html" class="mobile-nav-link">Portfolio</a>
+        <a href="blog.html" class="mobile-nav-link">Blog</a>
+        <a href="contact.html" class="mobile-nav-link">Contact</a>
+    </div>
+
+    <!-- About Content Section -->
+    <section class="section__container" id="about">
+        <h1 class="section__header">About PropZone</h1>
+        <div class="featured__grid">
+            <div class="featured__image">
+                <img src="https://images.unsplash.com/photo-1486406146926-c627a92ad1ab?auto=format&fit=crop&w=800&h=600" alt="Modern office building" />
+            </div>
+            <div class="featured__content">
+                <h4>Who We Are</h4>
+                <p>
+                    PropZone is a modern platform helping users find, list, and manage properties effortlessly. We integrate smart technology with real estate to provide accurate, efficient solutions.
+                </p>
+                <button class="btn">Know More</button>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="footer__container" role="contentinfo">
+        <div class="footer__col">
+            <h3>PropZone</h3>
+            <p><span><i class="ri-mail-fill"></i></span> contact@propzone.com</p>
+            <p><span><i class="ri-phone-fill"></i></span> +91 9876543210</p>
+        </div>
+        <div class="footer__col">
+            <h4>About</h4>
+            <a href="index.html">Home</a>
+            <a href="pricing.html">Pricing</a>
+            <a href="company.html">Company</a>
+            <a href="resources.html">Resources</a>
+        </div>
+        <div class="footer__col">
+            <h4>Features</h4>
+            <a href="blog.html">Blog</a>
+            <a href="privacy.html">Privacy Policy</a>
+            <a href="terms.html">Terms & Conditions</a>
+        </div>
+        <div class="footer__col">
+            <h4>Contact</h4>
+            <a href="department.html">Department</a>
+            <a href="media.html">Media</a>
+            <a href="support.html">Support</a>
+        </div>
+    </footer>
+    <div class="footer__bar">
+        &copy; 2025 PropZone. All rights reserved.
+    </div>
+
+    <!-- Mobile Menu Toggle Script -->
+    <script>
+      const toggle = document.querySelector('.mobile-menu-toggle');
+      const menu = document.querySelector('.mobile-menu');
+
+      toggle.addEventListener('click', () => {
+        menu.classList.toggle('active');
+        const expanded = toggle.getAttribute('aria-expanded') === 'true' || false;
+        toggle.setAttribute('aria-expanded', !expanded);
+        menu.setAttribute('aria-hidden', expanded);
+      });
+
+      // Allow toggle via Enter or Space key for accessibility
+      toggle.addEventListener('keydown', (e) => {
+        if (e.key === 'Enter' || e.key === ' ') {
+          e.preventDefault();
+          toggle.click();
+        }
+      });
+    </script>
+</body>
+</html>

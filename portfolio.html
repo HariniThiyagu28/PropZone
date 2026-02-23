@@ -1,0 +1,588 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Portfolio - PropZone</title>
+
+  <!-- RemixIcon Icons -->
+  <link href="https://cdn.jsdelivr.net/npm/remixicon@3.4.0/fonts/remixicon.css" rel="stylesheet" />
+
+  <!-- Google Fonts: Inter -->
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet" />
+
+  <!-- Your global CSS (including About page shared styles) -->
+  <link rel="stylesheet" href="styles.css" />
+
+  <style>
+    /* Portfolio page specific styles */
+
+    .section__container {
+      max-width: 1200px;
+      margin: 6rem auto 3rem;
+      padding: 0 20px;
+    }
+
+    .section__header {
+      font-size: 2.8rem;
+      font-weight: 700;
+      color: #2d3748;
+      text-align: center;
+      margin-bottom: 3rem;
+    }
+
+    .blog-layout {
+      display: flex;
+      gap: 2rem;
+      align-items: flex-start;
+      padding-bottom: 2rem;
+    }
+
+    .filter-sidebar {
+      width: 300px;
+      background-color: #f7fafc; /* lighter to align with about page palette */
+      padding: 1.5rem;
+      border-radius: 16px;
+      box-shadow: 0 4px 15px rgba(102, 126, 234, 0.2);
+    }
+
+    .filter-sidebar h4 {
+      font-weight: 700;
+      color: #2d3748;
+      margin-bottom: 1.5rem;
+    }
+
+    .filter-sidebar label {
+      display: block;
+      margin-top: 1rem;
+      margin-bottom: 0.3rem;
+      font-weight: 600;
+      font-size: 1rem;
+      color: #4a5568;
+    }
+
+    .form-field {
+      position: relative;
+      margin-bottom: 1rem;
+    }
+
+    .form-field .icon {
+      position: absolute;
+      top: 50%;
+      left: 12px;
+      transform: translateY(-50%);
+      color: #667eea;
+      font-size: 1.2rem;
+    }
+
+    .form-field select {
+      width: 100%;
+      padding: 10px 12px 10px 40px;
+      border: 2px solid #e2e8f0;
+      border-radius: 12px;
+      font-size: 1rem;
+      color: #2d3748;
+      background-color: white;
+      appearance: none;
+      background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='%236676ea'%3E%3Cpath d='M7 10l5 5 5-5H7z'/%3E%3C/svg%3E");
+      background-repeat: no-repeat;
+      background-position: right 12px center;
+      background-size: 20px;
+      cursor: pointer;
+      transition: border-color 0.3s ease;
+    }
+
+    .form-field select:focus {
+      outline: none;
+      border-color: #667eea;
+      box-shadow: 0 0 10px rgba(102, 126, 234, 0.4);
+    }
+
+    #filterBtn, #clearBtn {
+      width: 100%;
+      padding: 12px 0;
+      border-radius: 12px;
+      font-weight: 700;
+      font-size: 1.1rem;
+      color: white;
+      border: none;
+      cursor: pointer;
+      margin-top: 1.25rem;
+      background: linear-gradient(135deg, #a6c1ee 0%, #c781d2 100%);
+      box-shadow: 0 8px 25px rgba(102, 126, 234, 0.6);
+      transition: background 0.3s ease, transform 0.3s ease;
+      user-select: none;
+    }
+
+    #filterBtn:hover, #clearBtn:hover {
+      background: linear-gradient(135deg, #a6c1ee 0%, #c781d2 100%);
+      transform: translateY(-2px);
+    }
+
+    .property-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 2rem;
+}
+
+    .property-card {
+      height: 360px;
+      background-size: cover;
+      background-position: center;
+      position: relative;
+      border-radius: 20px;
+      overflow: hidden;
+      display: flex;
+      align-items: flex-end;
+      box-shadow: 0 20px 50px rgba(0, 0, 0, 0.15);
+      transition: transform 0.3s ease, box-shadow 0.3s ease;
+    }
+
+    .property-card:hover {
+      transform: translateY(-10px);
+      box-shadow: 0 30px 60px rgba(0, 0, 0, 0.2);
+    }
+
+    .status-badge {
+      position: absolute;
+      top: 15px;
+      left: 15px;
+      padding: 6px 14px;
+      border-radius: 12px;
+      font-size: 0.8rem;
+      font-weight: 700;
+      color: white;
+      text-transform: uppercase;
+      letter-spacing: 0.8px;
+      box-shadow: 0 2px 10px rgba(0,0,0,0.2);
+    }
+
+    .status-sale {
+      background-color: #3e7bff;
+    }
+
+    .status-rent {
+      background-color: #ff9800;
+    }
+
+    .text {
+      width: 100%;
+      background: linear-gradient(to top, rgba(36, 82, 90, 0.85), transparent);
+      padding: 1rem 1.5rem;
+      color: white;
+      text-align: left;
+      border-bottom-left-radius: 20px;
+      border-bottom-right-radius: 20px;
+    }
+
+    .text h3 {
+      margin: 0 0 0.5rem;
+      font-size: 1.4rem;
+      font-weight: 700;
+    }
+
+    .location-details {
+      font-size: 0.9rem;
+      opacity: 0.9;
+      margin-bottom: 0.8rem;
+    }
+
+    .beds-price {
+      display: flex;
+      justify-content: space-between;
+      font-size: 1rem;
+      font-weight: 600;
+    }
+
+    .beds-price .price {
+      font-size: 1.3rem;
+      color: #ffd700;
+      font-weight: 700;
+    }
+
+    .hidden {
+      display: none !important;
+    }
+
+    @media (max-width: 768px) {
+      .blog-layout {
+        flex-direction: column;
+      }
+      .filter-sidebar {
+        width: 100%;
+        margin-bottom: 2rem;
+      }
+      .property-grid {
+        grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+      }
+    }/* ===== Footer Styling ===== */
+    .footer__container {
+        max-width: 1200px;
+        margin: 6rem auto 2rem;
+        padding: 0 20px;
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+        gap: 2rem;
+        color: #a0aec0;
+        font-size: 0.95rem;
+      }
+      .footer__col h3,
+      .footer__col h4 {
+        font-weight: 700;
+        color: #2d3748;
+        margin-bottom: 1rem;
+      }
+      .footer__col a,
+      .footer__col p {
+        display: block;
+        color: #718096;
+        text-decoration: none;
+        margin-bottom: 0.6rem;
+        transition: color 0.3s ease;
+      }
+      .footer__col a:hover {
+        color: #667eea;
+      }
+      .footer__bar {
+        text-align: center;
+        font-size: 0.9rem;
+        color: #718096;
+        padding: 1.5rem 20px 3rem;
+        border-top: 1px solid #e2e8f0;
+      }
+  </style>
+</head>
+<body>
+
+  <!-- Navigation: same as About page -->
+  <nav class="navbar">
+    <div class="nav-container">
+      <div class="nav-logo">
+        <a href="index.html">PropZone</a>
+      </div>
+      <ul class="nav-links">
+        <li><a href="index.html" class="nav-link">Home</a></li>
+        <li><a href="about.html" class="nav-link">About</a></li>
+        <li><a href="services.html" class="nav-link">Services</a></li>
+        <li><a href="portfolio.html" class="nav-link active">Portfolio</a></li>
+        <li><a href="blog.html" class="nav-link">Blog</a></li>
+        <li><a href="contact.html" class="nav-link">Contact</a></li>
+      </ul>
+      <div class="mobile-menu-toggle" aria-label="Toggle Menu" role="button" tabindex="0">
+        <i class="ri-menu-line"></i>
+      </div>
+    </div>
+  </nav>
+
+  <!-- Mobile Menu -->
+  <div class="mobile-menu" aria-hidden="true">
+    <a href="index.html" class="mobile-nav-link">Home</a>
+    <a href="about.html" class="mobile-nav-link">About</a>
+    <a href="services.html" class="mobile-nav-link">Services</a>
+    <a href="portfolio.html" class="mobile-nav-link">Portfolio</a>
+    <a href="blog.html" class="mobile-nav-link">Blog</a>
+    <a href="contact.html" class="mobile-nav-link">Contact</a>
+  </div>
+
+  <!-- Portfolio Content -->
+  <section class="section__container">
+    <h1 class="section__header">Properties</h1>
+
+    <div class="blog-layout">
+      <!-- Filter Sidebar -->
+      <div class="filter-sidebar">
+        <h4>Advanced Search</h4>
+
+        <label for="citySelect">Location</label>
+        <div class="form-field">
+          <div class="icon"><i class="ri-map-pin-line"></i></div>
+          <select id="citySelect" class="form-control">
+            <option value="">Select City</option>
+            <option value="Bangalore">Bangalore</option>
+            <option value="Hyderabad">Hyderabad</option>
+            <option value="Pune">Pune</option>
+            <option value="Chennai">Chennai</option>
+            <option value="Goa">Goa</option>
+            <option value="Mumbai">Mumbai</option>
+            <option value="Delhi">Delhi</option>
+          </select>
+        </div>
+
+        <label for="type">Property Type</label>
+        <div class="form-field">
+          <div class="icon"><i class="ri-home-2-line"></i></div>
+          <select id="type" class="form-control">
+            <option value="">Select Type</option>
+            <option value="Commercial">Commercial</option>
+            <option value="Office">Office</option>
+            <option value="Residential">Residential</option>
+            <option value="Villa">Villa</option>
+            <option value="Condominium">Condominium</option>
+            <option value="Apartment">Apartment</option>
+          </select>
+        </div>
+
+        <label for="status">Status</label>
+        <div class="form-field">
+          <div class="icon"><i class="ri-checkbox-circle-line"></i></div>
+          <select id="status" class="form-control">
+            <option value="">Select Status</option>
+            <option value="Rent">Rent</option>
+            <option value="Sale">Sale</option>
+          </select>
+        </div>
+
+        <label for="beds">Min Beds</label>
+        <div class="form-field">
+          <div class="icon"><i class="ri-hotel-bed-line"></i></div>
+          <select id="beds" class="form-control">
+            <option value="">Any</option>
+            <option>1</option>
+            <option>2</option>
+            <option>3</option>
+            <option>4</option>
+          </select>
+        </div>
+
+        <label for="minPrice">Min Price</label>
+        <div class="form-field">
+          <div class="icon"><i class="ri-money-rupee-circle-line"></i></div>
+          <select id="minPrice" class="form-control">
+            <option value="">Any</option>
+            <option value="10000">₹10,000</option>
+            <option value="50000">₹50,000</option>
+            <option value="100000">₹1,00,000</option>
+            <option value="200000">₹2,00,000</option>
+            <option value="500000">₹5,00,000</option>
+            <option value="1000000">₹10,00,000</option>
+          </select>
+        </div>
+
+        <label for="maxPrice">Max Price</label>
+        <div class="form-field">
+          <div class="icon"><i class="ri-money-dollar-circle-line"></i></div>
+          <select id="maxPrice" class="form-control">
+            <option value="">Any</option>
+            <option value="100000">₹1,00,000</option>
+            <option value="200000">₹2,00,000</option>
+            <option value="500000">₹5,00,000</option>
+            <option value="1000000">₹10,00,000</option>
+            <option value="5000000">₹50,00,000</option>
+          </select>
+        </div>
+
+        <button id="filterBtn">Search</button>
+        <button id="clearBtn">Clear</button>
+      </div>
+
+      <!-- Properties Grid -->
+      <div class="property-grid" id="propertyGrid">
+        <div class="property-card" data-city="Bangalore" data-type="Commercial" data-status="Sale" data-beds="3" data-price="120000" style="background-image: url('assets/work-1.jpg');">
+          <div class="status-badge status-sale">Sale</div>
+          <div class="text">
+            <h3>Smart Homes Are the Future</h3>
+            <p class="location-details">Bangalore | Commercial</p>
+            <div class="beds-price">
+              <span>3 BHK</span>
+              <span class="price">₹1,20,000</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="property-card" data-city="Hyderabad" data-type="Residential" data-status="Rent" data-beds="2" data-price="90000" style="background-image: url('assets/work-2.jpg');">
+          <div class="status-badge status-rent">Rent</div>
+          <div class="text">
+            <h3>Eco Green Building</h3>
+            <p class="location-details">Hyderabad | Residential</p>
+            <div class="beds-price">
+              <span>2 BHK</span>
+              <span class="price">₹90,000</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="property-card" data-city="Pune" data-type="Apartment" data-status="Sale" data-beds="1" data-price="70000" style="background-image: url('assets/work-3.jpg');">
+          <div class="status-badge status-sale">Sale</div>
+          <div class="text">
+            <h3>Urban Planning & Tech</h3>
+            <p class="location-details">Pune | Apartment</p>
+            <div class="beds-price">
+              <span>1 BHK</span>
+              <span class="price">₹70,000</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="property-card" data-city="Goa" data-type="Villa" data-status="Sale" data-beds="4" data-price="220000" style="background-image: url('assets/work-4.jpg');">
+          <div class="status-badge status-sale">Sale</div>
+          <div class="text">
+            <h3>Seaside Villas</h3>
+            <p class="location-details">Goa | Villa</p>
+            <div class="beds-price">
+              <span>4 BHK</span>
+              <span class="price">₹2,20,000</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="property-card" data-city="Chennai" data-type="Office" data-status="Rent" data-beds="2" data-price="105000" style="background-image: url('assets/work-5.jpg');">
+          <div class="status-badge status-rent">Rent</div>
+          <div class="text">
+            <h3>Affordable Housing</h3>
+            <p class="location-details">Chennai | Office</p>
+            <div class="beds-price">
+              <span>2 BHK</span>
+              <span class="price">₹1,05,000</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="property-card" data-city="Mumbai" data-type="Office" data-status="Sale" data-beds="3" data-price="185000" style="background-image: url('assets/work-6.jpg');">
+          <div class="status-badge status-sale">Sale</div>
+          <div class="text">
+            <h3>Luxury Tower Workspace</h3>
+            <p class="location-details">Mumbai | Office</p>
+            <div class="beds-price">
+              <span>3 BHK</span>
+              <span class="price">₹1,85,000</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="property-card" data-city="Bangalore" data-type="Commercial" data-status="Rent" data-beds="2" data-price="99000" style="background-image: url('assets/work-7.jpg');">
+          <div class="status-badge status-rent">Rent</div>
+          <div class="text">
+            <h3>Startup Hub Space</h3>
+            <p class="location-details">Bangalore | Commercial</p>
+            <div class="beds-price">
+              <span>2 BHK</span>
+              <span class="price">₹99,000</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="property-card" data-city="Hyderabad" data-type="Commercial" data-status="Rent" data-beds="2" data-price="88000" style="background-image: url('assets/work-8.jpg');">
+          <div class="status-badge status-rent">Rent</div>
+          <div class="text">
+            <h3>TechPark Phase 2</h3>
+            <p class="location-details">Hyderabad | Commercial</p>
+            <div class="beds-price">
+              <span>2 BHK</span>
+              <span class="price">₹88,000</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="property-card" data-city="Chennai" data-type="Villa" data-status="Sale" data-beds="4" data-price="210000" style="background-image: url('assets/work-9.jpg');">
+          <div class="status-badge status-sale">Sale</div>
+          <div class="text">
+            <h3>Beachside Villa</h3>
+            <p class="location-details">Chennai | Villa</p>
+            <div class="beds-price">
+              <span>4 BHK</span>
+              <span class="price">₹2,10,000</span>
+            </div>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <footer class="footer__container" role="contentinfo">
+    <div class="footer__col">
+        <h3>PropZone</h3>
+        <p><span><i class="ri-mail-fill"></i></span> contact@propzone.com</p>
+        <p><span><i class="ri-phone-fill"></i></span> +91 9876543210</p>
+    </div>
+    <div class="footer__col">
+        <h4>About</h4>
+        <a href="index.html">Home</a>
+        <a href="pricing.html">Pricing</a>
+        <a href="company.html">Company</a>
+        <a href="resources.html">Resources</a>
+    </div>
+    <div class="footer__col">
+        <h4>Features</h4>
+        <a href="blog.html">Blog</a>
+        <a href="privacy.html">Privacy Policy</a>
+        <a href="terms.html">Terms & Conditions</a>
+    </div>
+    <div class="footer__col">
+        <h4>Contact</h4>
+        <a href="department.html">Department</a>
+        <a href="media.html">Media</a>
+        <a href="support.html">Support</a>
+    </div>
+</footer>
+<div class="footer__bar">
+    &copy; 2025 PropZone. All rights reserved.
+</div>
+
+
+  <!-- Mobile Menu Toggle Script from About page -->
+  <script>
+    const toggle = document.querySelector('.mobile-menu-toggle');
+    const menu = document.querySelector('.mobile-menu');
+
+    toggle.addEventListener('click', () => {
+      menu.classList.toggle('active');
+      const expanded = toggle.getAttribute('aria-expanded') === 'true' || false;
+      toggle.setAttribute('aria-expanded', !expanded);
+      menu.setAttribute('aria-hidden', expanded);
+    });
+
+    toggle.addEventListener('keydown', (e) => {
+      if (e.key === 'Enter' || e.key === ' ') {
+        e.preventDefault();
+        toggle.click();
+      }
+    });
+  </script>
+
+  <!-- Filtering Script -->
+  <script>
+    const filterBtn = document.getElementById("filterBtn");
+    const clearBtn = document.getElementById("clearBtn");
+
+    filterBtn.addEventListener("click", () => {
+      const city     = document.getElementById("citySelect").value;
+      const type     = document.getElementById("type").value;
+      const status   = document.getElementById("status").value;
+      const beds     = document.getElementById("beds").value;
+      const minPrice = parseInt(document.getElementById("minPrice").value || "0");
+      const maxPrice = parseInt(document.getElementById("maxPrice").value || "9999999");
+
+      document.querySelectorAll(".property-card").forEach(card => {
+        const cardCity   = card.dataset.city;
+        const cardType   = card.dataset.type;
+        const cardStatus = card.dataset.status;
+        const cardBeds   = parseInt(card.dataset.beds || "0");
+        const cardPrice  = parseInt(card.dataset.price || "0");
+
+        const matchCity   = !city   || cardCity   === city;
+        const matchType   = !type   || cardType   === type;
+        const matchStatus = !status || cardStatus === status;
+        const matchBeds   = !beds   || cardBeds   >= parseInt(beds);
+        const matchPrice  = cardPrice >= minPrice && cardPrice <= maxPrice;
+
+        card.classList.toggle("hidden", !(matchCity && matchType && matchStatus && matchBeds && matchPrice));
+      });
+    });
+
+    clearBtn.addEventListener("click", () => {
+      document.getElementById("citySelect").value = "";
+      document.getElementById("type").value = "";
+      document.getElementById("status").value = "";
+      document.getElementById("beds").value = "";
+      document.getElementById("minPrice").value = "";
+      document.getElementById("maxPrice").value = "";
+
+      document.querySelectorAll(".property-card").forEach(card => {
+        card.classList.remove("hidden");
+      });
+    });
+  </script>
+
+</body>
+</html>

@@ -1,0 +1,483 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Blog - PropZone</title>
+
+  
+  <!-- Remix Icon -->
+  <link href="https://cdn.jsdelivr.net/npm/remixicon@3.4.0/fonts/remixicon.css" rel="stylesheet" />
+
+  <!-- Owl Carousel CSS -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/OwlCarousel2/2.3.4/assets/owl.carousel.min.css"/>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/OwlCarousel2/2.3.4/assets/owl.theme.default.min.css"/>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet" />
+
+  <!-- Your Custom CSS -->
+  <link rel="stylesheet" href="styles.css" />
+
+  <style>
+    /* Grid container for blog posts with fixed 3 columns and side gaps */
+    .business__grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 2.5rem;
+      margin-top: 2rem;
+      padding-left: 20px;
+      padding-right: 20px;
+      max-width: 1200px;
+      margin-left: auto;
+      margin-right: auto;
+    }
+
+    @media (max-width: 1024px) {
+      .business__grid {
+        grid-template-columns: repeat(2, 1fr);
+      }
+    }
+
+    @media (max-width: 768px) {
+      .business__grid {
+        grid-template-columns: 1fr;
+        padding-left: 10px;
+        padding-right: 10px;
+      }
+    }
+/* Footer styles */
+.footer__container {
+      max-width: 1200px;
+      margin: 6rem auto 2rem;
+      padding: 0 20px;
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+      gap: 2rem;
+      color: #a0aec0;
+      font-size: 0.95rem;
+    }
+    .btn {
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        padding: 12px 30px;
+        font-weight: 600;
+        font-size: 1rem;
+        border-radius: 8px;
+        cursor: pointer;
+        background: linear-gradient(135deg, #7ed7dd 0%, #764ba2 100%);
+        color: #fff;
+        border: none;
+        box-shadow: 0 4px 15px rgba(102, 126, 234, 0.4);
+        transition: all 0.3s ease;
+        user-select: none;
+      }
+      .btn:hover {
+        transform: translateY(-2px);
+        box-shadow: 0 8px 25px rgba(102, 126, 234, 0.6);
+      }
+    .footer__col h3,
+    .footer__col h4 {
+      font-weight: 700;
+      color: #2d3748;
+      margin-bottom: 1rem;
+    }
+
+    .footer__col a,
+    .footer__col p {
+      display: block;
+      color: #718096;
+      text-decoration: none;
+      margin-bottom: 0.6rem;
+      transition: color 0.3s ease;
+    }
+
+    .footer__col a:hover {
+      color: #667eea;
+    }
+
+    .footer__bar {
+      text-align: center;
+      font-size: 0.9rem;
+      color: #718096;
+      padding: 1.5rem 20px 3rem;
+      border-top: 1px solid #e2e8f0;
+    }
+    /* Blog Card Styling */
+    .business__card {
+      background: white;
+      border-radius: 16px;
+      box-shadow: 0 15px 30px rgba(0,0,0,0.05);
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+      transition: transform 0.3s ease, box-shadow 0.3s ease;
+    }
+
+    .business__card:hover {
+      transform: translateY(-8px);
+      box-shadow: 0 25px 50px rgba(0,0,0,0.1);
+    }
+
+    /* Blog Image Container */
+    .blog__image__container {
+      width: 100%;
+      overflow: hidden;
+    }
+
+    .blog__image {
+      width: 100%;
+      height: 200px;
+      object-fit: cover;
+      transition: transform 0.3s ease;
+    }
+
+    .business__card:hover .blog__image {
+      transform: scale(1.05);
+    }
+
+    /* Blog Content */
+    .blog__content {
+      padding: 1.5rem 1.75rem;
+      flex-grow: 1;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+    }
+
+    .blog__date {
+      font-size: 0.875rem;
+      font-weight: 600;
+      color: #667eea;
+      margin-bottom: 0.75rem;
+    }
+
+    .blog__content strong a {
+      color: #2d3748;
+      font-size: 1.3rem;
+      text-decoration: none;
+      transition: color 0.3s ease;
+    }
+
+    .blog__content strong a:hover {
+      color: #667eea;
+    }
+
+    .blog__content p:not(.blog__date):not(strong) {
+      font-size: 1rem;
+      color: #4a5568;
+      line-height: 1.5;
+      margin-top: 0.5rem;
+    }
+
+    .section__header {
+  font-size: 3rem;
+  font-weight: 700;
+  color: #2d3748;
+  text-align: center;
+  margin-bottom: 9rem; /* Increased space below the header */
+}
+    /* Testimonial Section */
+    .testimony-section {
+      padding: 4rem 20px;
+      background: #f7fafc;
+      max-width: 1200px;
+      margin: 0 auto 4rem;
+      border-radius: 20px;
+      box-shadow: 0 20px 50px rgba(0,0,0,0.05);
+    }
+
+    .heading-section {
+      text-align: center;
+      margin-bottom: 3rem;
+    }
+
+    .heading-section .section__header {
+      font-size: 2.8rem;
+      font-weight: 700;
+      color: #2d3748;
+    }
+
+    .subheading {
+      font-size: 1.2rem;
+      color: #718096;
+      font-weight: 500;
+      letter-spacing: 2px;
+      text-transform: uppercase;
+      display: inline-block;
+      margin-top: 0.5rem;
+    }
+
+    .testimonial-carousel {
+      position: relative;
+    }
+
+    .testimony-wrap {
+      background: transparent;
+      border-radius: 20px;
+      box-shadow: 0 10px 30px rgba(0,0,0,0.1);
+      padding: 2rem;
+      text-align: center;
+      position: relative;
+      transition: transform 0.3s ease;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 1rem;
+    }
+
+    .testimony-wrap:hover {
+      transform: translateY(-10px);
+    }
+
+    .user-img {
+      width: 80px;
+      height: 80px;
+      border-radius: 50%;
+      background-size: cover;
+      background-position: center;
+      margin: 0 auto;
+      box-shadow: 0 0 0 4px #667eea;
+    }
+
+    .quote {
+      font-size: 3rem;
+      color: #667eea;
+      line-height: 0;
+    }
+
+    .text p {
+      font-style: italic;
+      color: #4a5568;
+      margin: 0 0 1rem;
+      font-size: 1rem;
+      line-height: 1.5;
+    }
+
+    .name {
+      font-weight: 700;
+      color: #2d3748;
+      font-size: 1.1rem;
+      margin-bottom: 0.25rem;
+    }
+
+    .position {
+      font-weight: 500;
+      color: #718096;
+      font-size: 0.9rem;
+    }
+
+    @media (max-width: 768px) {
+      .testimony-wrap {
+        padding: 1.5rem;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Navigation -->
+  <nav class="navbar">
+    <div class="nav-container">
+      <div class="nav-logo">
+        <a href="index.html">PropZone</a>
+      </div>
+      <ul class="nav-links">
+        <li><a href="index.html" class="nav-link">Home</a></li>
+        <li><a href="about.html" class="nav-link">About</a></li>
+        <li><a href="services.html" class="nav-link">Services</a></li>
+        <li><a href="portfolio.html" class="nav-link">Portfolio</a></li>
+        <li><a href="blog.html" class="nav-link active">Blog</a></li>
+        <li><a href="contact.html" class="nav-link">Contact</a></li>
+      </ul>
+      <div class="mobile-menu-toggle" aria-label="Toggle Menu" role="button" tabindex="0">
+        <i class="ri-menu-line"></i>
+      </div>
+    </div>
+  </nav>
+
+  <!-- Mobile Menu -->
+  <div class="mobile-menu" aria-hidden="true">
+    <a href="index.html" class="mobile-nav-link">Home</a>
+    <a href="about.html" class="mobile-nav-link">About</a>
+    <a href="services.html" class="mobile-nav-link">Services</a>
+    <a href="portfolio.html" class="mobile-nav-link">Portfolio</a>
+    <a href="blog.html" class="mobile-nav-link">Blog</a>
+    <a href="contact.html" class="mobile-nav-link">Contact</a>
+  </div>
+  <h1 class="section__header">Our Blog</h1>
+
+  <!-- Blog Content Section -->
+  <section class="section__container">
+  
+
+    <div class="business__grid">
+      <div class="business__card">
+        <div class="blog__image__container">
+          <img src="assets/img_4.jpg" alt="Image" class="blog__image" />
+        </div>
+        <div class="blog__content">
+          <p class="blog__date">Jan 20th, 2019</p>
+          <p><strong><a href="#">Art Gossip by Mike Charles</a></strong></p>
+          <p>Lorem ipsum dolor sit amet, consectetur adipisicing elit. Alias enim, ipsa exercitationem veniam quae sunt.</p>
+        </div>
+      </div>
+      <div class="business__card">
+        <div class="blog__image__container">
+          <img src="assets/img_2.jpg" alt="Image" class="blog__image" />
+        </div>
+        <div class="blog__content">
+          <p class="blog__date">Jan 20th, 2019</p>
+          <p><strong><a href="#">Art Gossip by Mike Charles</a></strong></p>
+          <p>Lorem ipsum dolor sit amet, consectetur adipisicing elit. Alias enim, ipsa exercitationem veniam quae sunt.</p>
+        </div>
+      </div>
+      <div class="business__card">
+        <div class="blog__image__container">
+          <img src="assets/img_3.jpg" alt="Image" class="blog__image" />
+        </div>
+        <div class="blog__content">
+          <p class="blog__date">Jan 20th, 2019</p>
+          <p><strong><a href="#">Art Gossip by Mike Charles</a></strong></p>
+          <p>Lorem ipsum dolor sit amet, consectetur adipisicing elit. Alias enim, ipsa exercitationem veniam quae sunt.</p>
+        </div>
+      </div>
+      <div class="business__card">
+        <div class="blog__image__container">
+          <img src="assets/img_5.jpg" alt="Image" class="blog__image" />
+        </div>
+        <div class="blog__content">
+          <p class="blog__date">Jan 20th, 2019</p>
+          <p><strong><a href="#">Art Gossip by Mike Charles</a></strong></p>
+          <p>Lorem ipsum dolor sit amet, consectetur adipisicing elit. Alias enim, ipsa exercitationem veniam quae sunt.</p>
+        </div>
+      </div>
+      <div class="business__card">
+        <div class="blog__image__container">
+          <img src="assets/img_6.jpg" alt="Image" class="blog__image" />
+        </div>
+        <div class="blog__content">
+          <p class="blog__date">Jan 20th, 2019</p>
+          <p><strong><a href="#">Art Gossip by Mike Charles</a></strong></p>
+          <p>Lorem ipsum dolor sit amet, consectetur adipisicing elit. Alias enim, ipsa exercitationem veniam quae sunt.</p>
+        </div>
+      </div>
+      <div class="business__card">
+        <div class="blog__image__container">
+          <img src="assets/img_7.jpg" alt="Image" class="blog__image" />
+        </div>
+        <div class="blog__content">
+          <p class="blog__date">Jan 20th, 2019</p>
+          <p><strong><a href="#">Art Gossip by Mike Charles</a></strong></p>
+          <p>Lorem ipsum dolor sit amet, consectetur adipisicing elit. Alias enim, ipsa exercitationem veniam quae sunt.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+<br>
+<br>
+<br>
+  <!-- Testimonial Section -->
+   <section class="testimony-section">
+    <div class="container">
+      <div class="heading-section">
+        <br/>
+        <span class="subheading" style="font-weight: 700; font-size: 2rem; color: black;">Testimony</span><br>
+        <span class="subheading">What our Client say</span>
+      </div>
+
+      <div class="owl-carousel testimonial-carousel">
+        <div class="testimony-wrap">
+          <div class="user-img" style="background-image: url('https://via.placeholder.com/80');"></div>
+          <span class="quote">“</span>
+          <div class="text">
+            <p>This is an amazing service. Highly recommend it to everyone!</p>
+            <p class="name">John Doe</p>
+            <span class="position">CEO, Example Inc.</span>
+          </div>
+        </div>
+
+        <div class="testimony-wrap">
+          <div class="user-img" style="background-image: url('https://via.placeholder.com/80');"></div>
+          <span class="quote">“</span>
+          <div class="text">
+            <p>Fantastic support and beautiful design. Loved every bit of it.</p>
+            <p class="name">Jane Smith</p>
+            <span class="position">Founder, Techify</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Footer -->
+  <footer class="footer__container" role="contentinfo">
+    <div class="footer__col">
+      <h3>PropZone</h3>
+      <p><span><i class="ri-mail-fill"></i></span> contact@propzone.com</p>
+      <p><span><i class="ri-phone-fill"></i></span> +91 9876543210</p>
+    </div>
+    <div class="footer__col">
+      <h4>About</h4>
+      <a href="index.html">Home</a>
+      <a href="pricing.html">Pricing</a>
+      <a href="company.html">Company</a>
+      <a href="resources.html">Resources</a>
+    </div>
+    <div class="footer__col">
+      <h4>Features</h4>
+      <a href="blog.html">Blog</a>
+      <a href="privacy.html">Privacy Policy</a>
+      <a href="terms.html">Terms & Conditions</a>
+    </div>
+    <div class="footer__col">
+      <h4>Contact</h4>
+      <a href="department.html">Department</a>
+      <a href="media.html">Media</a>
+      <a href="support.html">Support</a>
+    </div>
+  </footer>
+
+  <div class="footer__bar">&copy; 2025 PropZone. All rights reserved.</div>
+
+  <!-- jQuery & Owl Carousel JS -->
+  <script src="https://code.jquery.com/jquery-3.6.0.min.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/OwlCarousel2/2.3.4/owl.carousel.min.js"></script>
+
+  <script>
+    $(document).ready(function(){
+      $(".testimonial-carousel").owlCarousel({
+        loop: true,
+        margin: 30,
+        nav: false,
+        dots: true,
+        autoplay: true,
+        autoplayTimeout: 3000,
+        responsive: {
+          0: { items: 1 },
+          768: { items: 2 },
+          1024: { items: 3 }
+        }
+      });
+    });
+
+    // Mobile menu toggle
+    const toggle = document.querySelector('.mobile-menu-toggle');
+    const menu = document.querySelector('.mobile-menu');
+    if(toggle) {
+      toggle.addEventListener('click', () => {
+        menu.classList.toggle('active');
+        const expanded = toggle.getAttribute('aria-expanded') === 'true' || false;
+        toggle.setAttribute('aria-expanded', !expanded);
+        menu.setAttribute('aria-hidden', expanded);
+      });
+      toggle.addEventListener('keydown', (e) => {
+        if (e.key === 'Enter' || e.key === ' ') {
+          e.preventDefault();
+          toggle.click();
+        }
+      });
+    }
+  </script>
+
+</body>
+</html>

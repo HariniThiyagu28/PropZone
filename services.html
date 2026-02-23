@@ -1,0 +1,647 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Services - PropZone</title>
+
+  <!-- RemixIcon -->
+  <link href="https://cdn.jsdelivr.net/npm/remixicon@3.4.0/fonts/remixicon.css" rel="stylesheet" />
+
+  <!-- Google Fonts: Inter -->
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet" />
+
+  <style>
+    /* Reset and Base Styles */
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      font-family: 'Inter', sans-serif;
+      line-height: 1.6;
+      color: #333;
+      background: linear-gradient(135deg, #f5f7fa 0%, #c3cfe2 100%);
+      overflow-x: hidden;
+    }
+
+    .container {
+      max-width: 1200px;
+      margin: 0 auto;
+      padding: 0 20px;
+    }
+
+    /* Typography */
+    h1, h2, h3, h4, h5, h6 {
+      font-weight: 700;
+      line-height: 1.2;
+      margin-bottom: 1rem;
+    }
+
+    .section-title {
+      font-size: 2.5rem;
+      color: #2d3748;
+      margin-bottom: 1rem;
+    }
+
+    .section-subtitle {
+      font-size: 1.1rem;
+      color: #718096;
+      max-width: 600px;
+      margin: 0 auto 3rem;
+      text-align: center;
+    }
+
+    /* Buttons */
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.5rem;
+      padding: 12px 24px;
+      border: none;
+      border-radius: 8px;
+      font-weight: 600;
+      text-decoration: none;
+      cursor: pointer;
+      transition: all 0.3s ease;
+      font-size: 0.95rem;
+      transform: translateZ(0);
+    }
+
+    .btn-primary {
+      background: linear-gradient(135deg, #a6c1ee 0%, #c781d2 100%);
+      color: white;
+      box-shadow: 0 4px 15px rgba(102, 126, 234, 0.4);
+    }
+
+    .btn-primary:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 8px 25px rgba(102, 126, 234, 0.6);
+    }
+
+    /* Navigation */
+    nav {
+      position: fixed;
+      top: 0;
+      left: 0;
+      right: 0;
+      z-index: 1000;
+      background: rgba(255, 255, 255, 0.95);
+      backdrop-filter: blur(20px);
+      border-bottom: 1px solid rgba(255, 255, 255, 0.2);
+      transition: all 0.3s ease;
+    }
+
+    .nav-container {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 1rem 2rem;
+      max-width: 1200px;
+      margin: 0 auto;
+    }
+
+    .nav-logo a {
+      font-size: 1.5rem;
+      font-weight: 800;
+      text-decoration: none;
+      background: linear-gradient(135deg, #a6c1ee 0%, #c781d2 100%);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+    }
+
+    .nav-links {
+      display: flex;
+      list-style: none;
+      gap: 2rem;
+    }
+
+    .nav-link {
+      text-decoration: none;
+      color: #2d3748;
+      font-weight: 500;
+      position: relative;
+      padding: 0.5rem 0;
+      transition: all 0.3s ease;
+    }
+
+    .nav-link:hover,
+    .nav-link.active {
+      color: #667eea;
+    }
+
+    .nav-link::after {
+      content: '';
+      position: absolute;
+      bottom: 0;
+      left: 0;
+      width: 0;
+      height: 2px;
+      background: linear-gradient(135deg, #a6c1ee 0%, #c781d2 100%);
+      transition: width 0.3s ease;
+    }
+
+    .nav-link:hover::after,
+    .nav-link.active::after {
+      width: 100%;
+    }
+
+    .mobile-menu-toggle {
+      display: none;
+      font-size: 1.5rem;
+      cursor: pointer;
+      color: #2d3748;
+    }
+
+    .mobile-menu {
+      position: fixed;
+      top: 70px;
+      left: 0;
+      right: 0;
+      background: rgba(255, 255, 255, 0.95);
+      backdrop-filter: blur(20px);
+      transform: translateY(-100%);
+      transition: transform 0.3s ease;
+      z-index: 999;
+      padding: 2rem;
+      display: flex;
+      flex-direction: column;
+      gap: 1rem;
+    }
+
+    .mobile-menu.active {
+      transform: translateY(0);
+    }
+
+    .mobile-nav-link {
+      text-decoration: none;
+      color: #2d3748;
+      font-weight: 500;
+      padding: 1rem 0;
+      border-bottom: 1px solid rgba(0, 0, 0, 0.1);
+    }
+
+    @media (max-width: 768px) {
+      .nav-links {
+        display: none;
+      }
+
+      .mobile-menu-toggle {
+        display: block;
+      }
+    }
+
+    /* Container wrapping header and content */
+    .page-container {
+      max-width: 1200px;
+      margin: 4rem auto 2rem;
+      padding: 0 20px;
+    }
+
+    /* Header centered */
+    .section__header {
+      font-size: 3rem;
+      font-weight: 700;
+      color: #2d3748;
+      text-align: center;
+      margin-bottom: 2.5rem;
+    }
+
+    /* Services Section - two column flex */
+    .experience-services {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 2rem;
+      justify-content: center;
+      background: transparent;  /* transparent background */
+      border-radius: 0;
+      box-shadow: none;
+      margin-top: 0;
+      padding: 0;
+    }
+
+    .experience-left {
+      flex: 1 1 40%;
+      max-width: 480px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      text-align: center;
+      margin-bottom: 2rem;
+    }
+
+    .experience-img {
+      width: 100%;
+      max-width: 400px;
+      height: 700px;       /* tall portrait */
+      object-fit: cover;
+      border-radius: 20px;
+      margin-bottom: 1rem;
+
+      opacity: 0;
+      transform: translateX(-100px) scale(0.9);
+      animation: imagePop 1s ease-out forwards;
+      box-shadow: 0 25px 50px rgba(0, 0, 0, 0.1);
+    }
+
+    @keyframes imagePop {
+      to {
+        opacity: 1;
+        transform: translateX(0) scale(1);
+      }
+    }
+
+    .experience-left h2 {
+      font-size: 2rem;
+      margin-top: 1rem;
+      color: #2d3748;
+      font-weight: 700;
+
+      opacity: 0;
+      transform: translateY(30px);
+      animation: textFadeIn 1s ease-out 0.6s forwards;
+    }
+
+    @keyframes textFadeIn {
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+
+    .experience-left p {
+      font-size: 1.1rem;
+      color: #718096;
+      line-height: 1.6;
+      margin-top: 0.5rem;
+    }
+
+    .services-right {
+      flex: 1 1 55%;
+      max-width: 640px;
+      padding: 1rem;
+      background: transparent;
+      margin-top: 0;  /* aligned with left */
+    }
+
+    .services-right h3 {
+      font-size: 1.8rem;
+      color: #2d3748;
+      margin-bottom: 3rem;
+      text-align: center;
+      font-weight: 700;
+    }
+
+    .services-cards {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 2rem;
+      background: transparent !important;
+      border: none !important;
+      box-shadow: none !important;
+      padding: 0;
+    }
+
+    /* Individual service cards with no box bg or shadow */
+    .service-circle {
+      width: 180px;
+      text-align: center;
+      opacity: 0;
+      transform: translateY(30px);
+      transition: all 0.6s ease;
+
+      background: transparent !important;
+      border-radius: 0 !important;
+      box-shadow: none !important;
+      cursor: default;
+    }
+
+    .service-circle.visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    .zigzag-down {
+      margin-top: 1.5rem;
+    }
+
+    .circle-icon {
+      width: 80px;
+      height: 80px;
+      background: linear-gradient(135deg, #a6c1ee 0%, #c781d2 100%);
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      margin: 0 auto 1rem;
+      box-shadow: 0 10px 30px rgba(0, 0, 0, 0.2);
+      color: white;
+      font-size: 2rem;
+      transition: transform 0.3s ease;
+    }
+
+    .circle-icon i {
+      font-size: 2.5rem;
+    }
+
+    .service-circle h4 {
+      font-size: 1.25rem;
+      color: #2d3748;
+      margin-bottom: 0.5rem;
+      font-weight: 700;
+    }
+
+    .service-circle p {
+      font-size: 1rem;
+      color: #718096;
+      line-height: 1.5;
+    }
+
+    .projects-completed {
+      margin-top: 3rem;
+      font-weight: 700;
+      font-size: 1.75rem;
+      text-align: right;
+      color: #667eea;
+      font-family: 'Inter', sans-serif;
+      opacity: 0;
+      transform: scale(0.9);
+      animation: bounceIn 1.2s ease-out 1.5s forwards;
+      transition: transform 0.3s ease;
+    }
+
+    .projects-completed:hover {
+      transform: scale(1.05);
+    }
+
+    @keyframes bounceIn {
+      0% {
+        opacity: 0;
+        transform: scale(0.8);
+      }
+      60% {
+        opacity: 1;
+        transform: scale(1.05);
+      }
+      100% {
+        transform: scale(1);
+      }
+    }
+
+    /* Footer styles */
+    .footer__container {
+      max-width: 1200px;
+      margin: 6rem auto 2rem;
+      padding: 0 20px;
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+      gap: 2rem;
+      color: #a0aec0;
+      font-size: 0.95rem;
+    }
+    .btn {
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        padding: 12px 30px;
+        font-weight: 600;
+        font-size: 1rem;
+        border-radius: 8px;
+        cursor: pointer;
+        background: linear-gradient(135deg, #a6c1ee 0%, #c781d2 100%);
+        color: #fff;
+        border: none;
+        box-shadow: 0 4px 15px rgba(102, 126, 234, 0.4);
+        transition: all 0.3s ease;
+        user-select: none;
+      }
+      .btn:hover {
+        transform: translateY(-2px);
+        box-shadow: 0 8px 25px rgba(102, 126, 234, 0.6);
+      }
+    .footer__col h3,
+    .footer__col h4 {
+      font-weight: 700;
+      color: #2d3748;
+      margin-bottom: 1rem;
+    }
+
+    .footer__col a,
+    .footer__col p {
+      display: block;
+      color: #718096;
+      text-decoration: none;
+      margin-bottom: 0.6rem;
+      transition: color 0.3s ease;
+    }
+
+    .footer__col a:hover {
+      color: #667eea;
+    }
+
+    .footer__bar {
+      text-align: center;
+      font-size: 0.9rem;
+      color: #718096;
+      padding: 1.5rem 20px 3rem;
+      border-top: 1px solid #e2e8f0;
+    }
+
+    /* Responsive */
+    @media (max-width: 768px) {
+      .experience-services {
+        flex-direction: column;
+        padding: 0;
+      }
+
+      .experience-left,
+      .services-right {
+        max-width: 100%;
+        flex: 1 1 100%;
+        margin-top: 0;
+        margin-bottom: 2rem;
+      }
+
+      .experience-img {
+        max-width: 100%;
+        height: 700px;
+        margin-left: 0;
+        border-radius: 20px;
+      }
+
+      .projects-completed {
+        text-align: center;
+      }
+    }
+  </style>
+</head>
+<body>
+  <!-- Navigation -->
+  <nav>
+    <div class="nav-container">
+      <div class="nav-logo">
+        <a href="index.html">PropZone</a>
+      </div>
+      <ul class="nav-links">
+        <li><a href="index.html" class="nav-link">Home</a></li>
+        <li><a href="about.html" class="nav-link">About</a></li>
+        <li><a href="services.html" class="nav-link active">Services</a></li>
+        <li><a href="portfolio.html" class="nav-link">Portfolio</a></li>
+        <li><a href="blog.html" class="nav-link">Blog</a></li>
+        <li><a href="contact.html" class="nav-link">Contact</a></li>
+      </ul>
+      <div class="mobile-menu-toggle" aria-label="Toggle Menu" role="button" tabindex="0">
+        <i class="ri-menu-line"></i>
+      </div>
+    </div>
+  </nav>
+
+  <!-- Mobile Menu -->
+  <div class="mobile-menu" aria-hidden="true">
+    <a href="index.html" class="mobile-nav-link">Home</a>
+    <a href="about.html" class="mobile-nav-link">About</a>
+    <a href="services.html" class="mobile-nav-link">Services</a>
+    <a href="portfolio.html" class="mobile-nav-link">Portfolio</a>
+    <a href="blog.html" class="mobile-nav-link">Blog</a>
+    <a href="contact.html" class="mobile-nav-link">Contact</a>
+  </div>
+
+  <!-- Page Container -->
+  <div class="page-container">
+<br>
+    <h1 class="section__header">Services</h1>
+
+    <!-- Main Services Section -->
+    <section class="experience-services" role="main">
+      <div class="experience-left">
+        <img src="assets/work-7.jpg" alt="Experience Image" class="experience-img" />
+        <h2>25+ Years Experience</h2>
+        <p>We’ve been transforming spaces with reliability, trust, and top-notch service.</p>
+      </div>
+      <div class="services-right">
+        <h3>What We Offer</h3>
+        <div class="services-cards">
+          <div class="service-circle">
+            <div class="circle-icon"><i class="ri-home-gear-line"></i></div>
+            <h4>Property Mgmt</h4>
+            <p>Complete care & rental solutions.</p>
+          </div>
+          <div class="service-circle zigzag-down">
+            <div class="circle-icon"><i class="ri-building-4-line"></i></div>
+            <h4>Leasing</h4>
+            <p>Smart space for smart work.</p>
+          </div>
+          <div class="service-circle">
+            <div class="circle-icon"><i class="ri-lightbulb-flash-line"></i></div>
+            <h4>Smart Homes</h4>
+            <p>Tech meets comfort & security.</p>
+          </div>
+          <div class="service-circle zigzag-down">
+            <div class="circle-icon"><i class="ri-paint-brush-line"></i></div>
+            <h4>Interior Design</h4>
+            <p>Tailored aesthetics & function.</p>
+          </div>
+          <div class="service-circle">
+            <div class="circle-icon"><i class="ri-tools-line"></i></div>
+            <h4>Renovation</h4>
+            <p>Make old feel brand new again.</p>
+          </div>
+          <div class="service-circle zigzag-down">
+            <div class="circle-icon"><i class="ri-landscape-line"></i></div>
+            <h4>Landscape</h4>
+            <p>Green surroundings reimagined.</p>
+          </div>
+        </div>
+       <br>
+       <br>
+       <br>
+       <button class="btn">250+ Projects-Completed</button>
+      </div>
+      
+    </section>
+
+  </div>
+
+  <!-- Footer -->
+  <footer class="footer__container" role="contentinfo">
+    <div class="footer__col">
+      <h3>PropZone</h3>
+      <p><span><i class="ri-mail-fill"></i></span> contact@propzone.com</p>
+      <p><span><i class="ri-phone-fill"></i></span> +91 9876543210</p>
+    </div>
+    <div class="footer__col">
+      <h4>About</h4>
+      <a href="index.html">Home</a>
+      <a href="pricing.html">Pricing</a>
+      <a href="company.html">Company</a>
+      <a href="resources.html">Resources</a>
+    </div>
+    <div class="footer__col">
+      <h4>Features</h4>
+      <a href="blog.html">Blog</a>
+      <a href="privacy.html">Privacy Policy</a>
+      <a href="terms.html">Terms & Conditions</a>
+    </div>
+    <div class="footer__col">
+      <h4>Contact</h4>
+      <a href="department.html">Department</a>
+      <a href="media.html">Media</a>
+      <a href="support.html">Support</a>
+    </div>
+  </footer>
+  <div class="footer__bar">
+    &copy; 2025 PropZone. All rights reserved.
+  </div>
+
+  <script>
+    // Intersection Observer for fading in service cards
+    const serviceCards = document.querySelectorAll('.service-circle');
+
+    const observer = new IntersectionObserver((entries) => {
+      entries.forEach(entry => {
+        if (entry.isIntersecting) {
+          serviceCards.forEach((card, index) => {
+            setTimeout(() => {
+              card.classList.add('visible');
+            }, index * 200); // stagger animation by 200ms per card
+          });
+          observer.disconnect();
+        }
+      });
+    }, {
+      threshold: 0.2
+    });
+
+    if (serviceCards.length > 0) {
+      observer.observe(serviceCards[0]);
+    }
+
+
+    // Mobile menu toggle functionality
+    const toggle = document.querySelector('.mobile-menu-toggle');
+    const menu = document.querySelector('.mobile-menu');
+
+    toggle.addEventListener('click', () => {
+      menu.classList.toggle('active');
+      const expanded = toggle.getAttribute('aria-expanded') === 'true' || false;
+      toggle.setAttribute('aria-expanded', !expanded);
+      menu.setAttribute('aria-hidden', expanded);
+    });
+
+    toggle.addEventListener('keydown', (e) => {
+      if (e.key === 'Enter' || e.key === ' ') {
+        e.preventDefault();
+        toggle.click();
+      }
+    });
+  </script>
+</body>
+</html>
